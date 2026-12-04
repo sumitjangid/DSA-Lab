@@ -1,0 +1,1 @@
+export function kthSmallest(root:TreeNode|null,k:number):number{let count=0,answer=0;function visit(node:TreeNode|null):void{if(!node||count>=k)return;visit(node.left);count++;if(count===k){answer=node.val;return;}visit(node.right);}visit(root);return answer;}

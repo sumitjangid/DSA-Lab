@@ -1,0 +1,1 @@
+{"slug":"merge-k-sorted-lists","title":"Merge k Sorted Lists","week":8,"difficulty":"Hard","source":"https://leetcode.com/problems/merge-k-sorted-lists/","fn":{"ts":"mergeKLists","py":"merge_k_lists"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n*k)","space":"O(n)"},"optimal":{"time":"O(n log k)","space":"O(k)"}}}

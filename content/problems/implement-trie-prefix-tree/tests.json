@@ -1,0 +1,1 @@
+[{"args":[[],["apple"],["apple"],["app"],["app"],["app"]],"ops":["Trie","insert","search","startsWith","insert","search"],"want":[null,null,true,true,null,true]}]

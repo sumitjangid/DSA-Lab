@@ -1,0 +1,1 @@
+[{"args":[[],[-2],[0],[-3],[],[],[],[]],"ops":["MinStack","push","push","push","getMin","pop","top","getMin"],"want":[null,null,null,null,-3,null,0,-2]}]

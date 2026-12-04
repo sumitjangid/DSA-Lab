@@ -1,0 +1,1 @@
+{"slug":"accounts-merge","title":"Accounts Merge","week":5,"difficulty":"Medium","source":"https://leetcode.com/problems/accounts-merge/","fn":{"ts":"accountsMerge","py":"accounts_merge"},"kind":"function","inputs":["raw"],"output":"raw","compare":"nested","complexity":{"brute":{"time":"O(n^2)","space":"O(n)"},"optimal":{"time":"O(n log n)","space":"O(n)"}}}

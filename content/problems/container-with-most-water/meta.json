@@ -1,0 +1,1 @@
+{"slug":"container-with-most-water","title":"Container With Most Water","week":7,"difficulty":"Medium","source":"https://leetcode.com/problems/container-with-most-water/","fn":{"ts":"maxArea","py":"max_area"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n^2)","space":"O(1)"},"optimal":{"time":"O(n)","space":"O(1)"}}}

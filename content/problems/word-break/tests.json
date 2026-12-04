@@ -1,0 +1,1 @@
+[{"args":["leetcode",["leet","code"]],"want":true},{"args":["applepenapple",["apple","pen"]],"want":true},{"args":["catsandog",["cats","dog","sand","and","cat"]],"want":false},{"args":["",[]],"want":true}]

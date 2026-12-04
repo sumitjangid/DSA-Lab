@@ -1,0 +1,1 @@
+[{"args":["42"],"want":42},{"args":["   -42"],"want":-42},{"args":["4193 with words"],"want":4193},{"args":["words and 987"],"want":0},{"args":["-91283472332"],"want":-2147483648}]

@@ -1,0 +1,1 @@
+{"slug":"course-schedule","title":"Course Schedule","week":4,"difficulty":"Medium","source":"https://leetcode.com/problems/course-schedule/","fn":{"ts":"canFinish","py":"can_finish"},"kind":"function","inputs":["raw","raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(V+E)","space":"O(V+E)"},"optimal":{"time":"O(V+E)","space":"O(V+E)"}}}

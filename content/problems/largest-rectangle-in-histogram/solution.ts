@@ -1,0 +1,1 @@
+export function largestRectangleArea(height:number[]):number{const stack:number[]=[];let best=0;for(let i=0;i<=height.length;i++){const current=i===height.length?0:height[i];while(stack.length&&current<height[stack.at(-1)!]){const h=height[stack.pop()!];const left=stack.length?stack.at(-1)!:-1;best=Math.max(best,h*(i-left-1));}stack.push(i);}return best;}

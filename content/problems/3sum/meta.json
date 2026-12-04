@@ -1,0 +1,1 @@
+{"slug":"3sum","title":"3Sum","week":3,"difficulty":"Medium","source":"https://leetcode.com/problems/3sum/","fn":{"ts":"threeSum","py":"three_sum"},"kind":"function","inputs":["raw"],"output":"raw","compare":"unordered","complexity":{"brute":{"time":"O(n^3)","space":"O(1)"},"optimal":{"time":"O(n^2)","space":"O(n)"}}}

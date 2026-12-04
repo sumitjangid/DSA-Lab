@@ -1,0 +1,1 @@
+export function letterCombinations(digits:string):string[]{if(!digits)return[];const map=["","","abc","def","ghi","jkl","mno","pqrs","tuv","wxyz"];const answer:string[]=[];const build=(index:number,current:string)=>{if(index===digits.length){answer.push(current);return;}for(const ch of map[Number(digits[index])])build(index+1,current+ch);};build(0,"");return answer;}

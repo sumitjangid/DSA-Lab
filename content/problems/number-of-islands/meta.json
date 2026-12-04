@@ -1,0 +1,1 @@
+{"slug":"number-of-islands","title":"Number of Islands","week":4,"difficulty":"Medium","source":"https://leetcode.com/problems/number-of-islands/","fn":{"ts":"numIslands","py":"num_islands"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(mn)","space":"O(mn)"},"optimal":{"time":"O(mn)","space":"O(mn)"}}}

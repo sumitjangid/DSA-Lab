@@ -1,0 +1,1 @@
+{"slug":"clone-graph","title":"Clone Graph","week":3,"difficulty":"Medium","source":"https://leetcode.com/problems/clone-graph/","fn":{"ts":"cloneGraph","py":"clone_graph"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n)","space":"O(n)"},"optimal":{"time":"O(n)","space":"O(n)"}}}

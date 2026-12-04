@@ -1,0 +1,1 @@
+{"slug":"implement-trie-prefix-tree","title":"Implement Trie (Prefix Tree)","week":4,"difficulty":"Medium","source":"https://leetcode.com/problems/implement-trie-prefix-tree/","fn":{"ts":"Trie","py":"Trie"},"kind":"class","inputs":[],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n)","space":"O(n)"},"optimal":{"time":"O(length)","space":"O(total characters)"}}}

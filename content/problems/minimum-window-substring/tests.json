@@ -1,0 +1,1 @@
+[{"args":["ADOBECODEBANC","ABC"],"want":"BANC"},{"args":["a","a"],"want":"a"},{"args":["a","aa"],"want":""},{"args":["aa","aa"],"want":"aa"}]

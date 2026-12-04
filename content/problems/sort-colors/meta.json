@@ -1,0 +1,1 @@
+{"slug":"sort-colors","title":"Sort Colors","week":5,"difficulty":"Medium","source":"https://leetcode.com/problems/sort-colors/","fn":{"ts":"sortColors","py":"sort_colors"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n log n)","space":"O(1)"},"optimal":{"time":"O(n)","space":"O(1)"}}}

@@ -1,0 +1,1 @@
+{"slug":"string-to-integer-atoi","title":"String to Integer (atoi)","week":6,"difficulty":"Medium","source":"https://leetcode.com/problems/string-to-integer-atoi/","fn":{"ts":"myAtoi","py":"my_atoi"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n)","space":"O(1)"},"optimal":{"time":"O(n)","space":"O(1)"}}}
