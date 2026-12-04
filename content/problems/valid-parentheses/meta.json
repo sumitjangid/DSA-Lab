@@ -1,0 +1,1 @@
+{"slug":"valid-parentheses","title":"Valid Parentheses","week":1,"difficulty":"Easy","source":"https://leetcode.com/problems/valid-parentheses/","fn":{"ts":"isValid","py":"is_valid"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n^2)","space":"O(n)"},"optimal":{"time":"O(n)","space":"O(n)"}}}

@@ -1,0 +1,1 @@
+{"slug":"invert-binary-tree","title":"Invert Binary Tree","week":1,"difficulty":"Easy","source":"https://leetcode.com/problems/invert-binary-tree/","fn":{"ts":"invertTree","py":"invert_tree"},"kind":"function","inputs":["tree"],"output":"tree","compare":"exact","complexity":{"brute":{"time":"Not normally recommended","space":"O(n)"},"optimal":{"time":"O(n)","space":"O(h)"}}}

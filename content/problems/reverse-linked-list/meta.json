@@ -1,0 +1,1 @@
+{"slug":"reverse-linked-list","title":"Reverse Linked List","week":2,"difficulty":"Easy","source":"https://leetcode.com/problems/reverse-linked-list/","fn":{"ts":"reverseList","py":"reverse_list"},"kind":"function","inputs":["list"],"output":"list","compare":"exact","complexity":{"brute":{"time":"O(n)","space":"O(n)"},"optimal":{"time":"O(n)","space":"O(1)"}}}

@@ -1,0 +1,1 @@
+{"slug":"two-sum","title":"Two Sum","week":1,"difficulty":"Easy","source":"https://leetcode.com/problems/two-sum/","fn":{"ts":"twoSum","py":"two_sum"},"kind":"function","inputs":["raw","raw"],"output":"raw","compare":"unordered","complexity":{"brute":{"time":"O(n^2)","space":"O(1)"},"optimal":{"time":"O(n) average","space":"O(n)"}}}

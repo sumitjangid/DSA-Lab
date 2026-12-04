@@ -1,0 +1,1 @@
+{"slug":"lru-cache","title":"LRU Cache","week":7,"difficulty":"Medium","source":"https://leetcode.com/problems/lru-cache/","fn":{"ts":"LRUCache","py":"LRUCache"},"kind":"class","inputs":[],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n) per operation","space":"O(n)"},"optimal":{"time":"O(1) average per operation","space":"O(n)"}}}

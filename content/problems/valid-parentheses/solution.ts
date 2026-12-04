@@ -1,0 +1,9 @@
+export function isValid(s: string): boolean {
+  const pairs: Record<string, string> = { ")": "(", "]": "[", "}": "{" };
+  const stack: string[] = [];
+  for (const char of s) {
+    if (char === "(" || char === "[" || char === "{") stack.push(char);
+    else if (stack.pop() !== pairs[char]) return false;
+  }
+  return stack.length === 0;
+}

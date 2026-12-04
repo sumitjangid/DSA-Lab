@@ -1,0 +1,67 @@
+import { loadPyodide } from "/pyodide/pyodide.mjs";
+
+self.onmessage = async ({ data }) => {
+  try {
+    const pyodide = await loadPyodide({ indexURL: "/pyodide/" });
+    pyodide.globals.set("runner_code", data.code);
+    pyodide.globals.set("runner_problem", JSON.stringify(data.p));
+    const resultJson = await pyodide.runPythonAsync(`
+import json, copy
+from collections import deque
+class ListNode:
+    def __init__(s,val=0,next=None): s.val,s.next=val,next
+class TreeNode:
+    def __init__(s,val=0,left=None,right=None): s.val,s.left,s.right=val,left,right
+def dl(a):
+    n=None
+    for v in reversed(a): n=ListNode(v,n)
+    return n
+def el(n):
+    o=[]
+    while n and len(o)<100000: o.append(n.val); n=n.next
+    return o
+def dt(a):
+    if not a: return None
+    r=TreeNode(a[0]); q=deque([r]); i=1
+    while i<len(a):
+        n=q.popleft()
+        for s in ('left','right'):
+            if i<len(a) and a[i] is not None:
+                setattr(n,s,TreeNode(a[i]))
+                q.append(getattr(n,s))
+            i+=1
+    return r
+def et(r):
+    o=[]; q=deque([r])
+    while q:
+        n=q.popleft()
+        if n: o.append(n.val); q += [n.left,n.right]
+        else: o.append(None)
+    while o and o[-1] is None: o.pop()
+    return o
+dec={'raw':lambda x:x,'list':dl,'tree':dt}
+enc={'raw':lambda x:x,'list':el,'tree':et}
+p=json.loads(runner_problem)
+g={'ListNode':ListNode,'TreeNode':TreeNode}
+exec(runner_code,g)
+f=g[p['fn']['py']]
+out=[]
+for t in p['tests']:
+    if p.get('kind')=='class':
+        o=f(*t['args'][0]); got=[None]
+        for op,a in zip(t['ops'][1:],t['args'][1:]):
+            value=getattr(o,op)(*a)
+            got.append(None if value is None else value)
+    else:
+        got=enc[p['out']](f(*[dec[k](copy.deepcopy(a)) for k,a in zip(p['in'],t['args'])]))
+    want=t['want']
+    if p.get('cmp')=='unordered':
+        got=sorted(got); want=sorted(want)
+    out.append({'pass':got==want,'got':got})
+json.dumps(out)
+`);
+    self.postMessage({ results: JSON.parse(resultJson) });
+  } catch (error) {
+    self.postMessage({ error: String(error) });
+  }
+};
