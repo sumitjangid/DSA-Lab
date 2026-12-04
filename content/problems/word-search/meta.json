@@ -1,0 +1,1 @@
+{"slug":"word-search","title":"Word Search","week":7,"difficulty":"Medium","source":"https://leetcode.com/problems/word-search/","fn":{"ts":"exist","py":"exist"},"kind":"function","inputs":["raw","raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(mn*4^l)","space":"O(l)"},"optimal":{"time":"O(mn*4^l)","space":"O(l)"}}}

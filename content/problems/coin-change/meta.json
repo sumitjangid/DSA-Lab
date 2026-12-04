@@ -1,0 +1,1 @@
+{"slug":"coin-change","title":"Coin Change","week":4,"difficulty":"Medium","source":"https://leetcode.com/problems/coin-change/","fn":{"ts":"coinChange","py":"coin_change"},"kind":"function","inputs":["raw","raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(a^n)","space":"O(n)"},"optimal":{"time":"O(amount*n)","space":"O(amount)"}}}

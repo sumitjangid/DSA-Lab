@@ -1,0 +1,1 @@
+{"slug":"min-stack","title":"Min Stack","week":4,"difficulty":"Medium","source":"https://leetcode.com/problems/min-stack/","fn":{"ts":"MinStack","py":"MinStack"},"kind":"class","inputs":[],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n) per min query","space":"O(n)"},"optimal":{"time":"O(1) per operation","space":"O(n)"}}}

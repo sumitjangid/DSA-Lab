@@ -1,0 +1,1 @@
+export function subsets(nums:number[]):number[][]{const answer:number[][]=[[]];for(const value of nums){const size=answer.length;for(let i=0;i<size;i++)answer.push([...answer[i],value]);}return answer;}

@@ -1,0 +1,1 @@
+[{"args":["cbaebabacd","abc"],"want":[0,6]},{"args":["abab","ab"],"want":[0,1,2]},{"args":["a","aa"],"want":[]},{"args":["baa","aa"],"want":[1]}]

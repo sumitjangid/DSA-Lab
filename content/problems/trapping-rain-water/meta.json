@@ -1,0 +1,1 @@
+{"slug":"trapping-rain-water","title":"Trapping Rain Water","week":8,"difficulty":"Hard","source":"https://leetcode.com/problems/trapping-rain-water/","fn":{"ts":"trap","py":"trap"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n^2)","space":"O(1)"},"optimal":{"time":"O(n)","space":"O(1)"}}}

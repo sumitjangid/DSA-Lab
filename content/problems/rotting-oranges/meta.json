@@ -1,0 +1,1 @@
+{"slug":"rotting-oranges","title":"Rotting Oranges","week":4,"difficulty":"Medium","source":"https://leetcode.com/problems/rotting-oranges/","fn":{"ts":"orangesRotting","py":"oranges_rotting"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(mn)","space":"O(mn)"},"optimal":{"time":"O(mn)","space":"O(mn)"}}}

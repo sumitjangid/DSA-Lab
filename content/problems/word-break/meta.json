@@ -1,0 +1,1 @@
+{"slug":"word-break","title":"Word Break","week":6,"difficulty":"Medium","source":"https://leetcode.com/problems/word-break/","fn":{"ts":"wordBreak","py":"word_break"},"kind":"function","inputs":["raw","raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n^n)","space":"O(n)"},"optimal":{"time":"O(n*m)","space":"O(n)"}}}

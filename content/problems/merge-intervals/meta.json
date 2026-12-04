@@ -1,0 +1,1 @@
+{"slug":"merge-intervals","title":"Merge Intervals","week":5,"difficulty":"Medium","source":"https://leetcode.com/problems/merge-intervals/","fn":{"ts":"mergeIntervals","py":"merge_intervals"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n^2)","space":"O(n)"},"optimal":{"time":"O(n log n)","space":"O(n)"}}}

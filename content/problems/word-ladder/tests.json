@@ -1,0 +1,1 @@
+[{"args":["hit","cog",["hot","dot","dog","lot","log","cog"]],"want":5},{"args":["hit","cog",["hot","dot","dog","lot","log"]],"want":0},{"args":["a","c",["a","b","c"]],"want":2}]

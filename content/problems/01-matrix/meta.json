@@ -1,0 +1,1 @@
+{"slug":"01-matrix","title":"01 Matrix","week":3,"difficulty":"Medium","source":"https://leetcode.com/problems/01-matrix/","fn":{"ts":"updateMatrix","py":"update_matrix"},"kind":"function","inputs":["raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(mn(m+n))","space":"O(mn)"},"optimal":{"time":"O(mn)","space":"O(mn)"}}}

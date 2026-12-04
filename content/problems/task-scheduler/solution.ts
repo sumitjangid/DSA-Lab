@@ -1,0 +1,1 @@
+export function leastInterval(tasks:string[],n:number):number{const counts=new Map<string,number>();for(const task of tasks)counts.set(task,(counts.get(task)??0)+1);const max=Math.max(...counts.values(),0);let most=0;for(const count of counts.values())if(count===max)most++;return Math.max(tasks.length,(max-1)*(n+1)+most);}

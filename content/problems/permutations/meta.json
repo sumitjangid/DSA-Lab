@@ -1,0 +1,1 @@
+{"slug":"permutations","title":"Permutations","week":5,"difficulty":"Medium","source":"https://leetcode.com/problems/permutations/","fn":{"ts":"permute","py":"permute"},"kind":"function","inputs":["raw"],"output":"raw","compare":"nested","complexity":{"brute":{"time":"O(n*n!)","space":"O(n)"},"optimal":{"time":"O(n*n!)","space":"O(n)"}}}
