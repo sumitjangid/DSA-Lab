@@ -1,0 +1,1 @@
+{"slug":"valid-anagram","title":"Valid Anagram","week":1,"difficulty":"Easy","source":"https://leetcode.com/problems/valid-anagram/","fn":{"ts":"isAnagram","py":"is_anagram"},"kind":"function","inputs":["raw","raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n log n)","space":"O(n)"},"optimal":{"time":"O(n)","space":"O(k)"}}}

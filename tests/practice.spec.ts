@@ -73,3 +73,20 @@ test("custom test cases are validated and included in results", async ({ page })
   await expect(page.getByText("Custom test 1")).toBeVisible();
   await expect(page.getByText(/Input: \[\[1,4\],5\]/)).toBeVisible();
 });
+
+test("tree-node and cyclic-list adapters run in the browser worker", async ({ page }) => {
+  await page.goto("/problems/linked-list-cycle");
+  await replaceEditor(page, "function hasCycle(head: ListNode | null): boolean { let slow = head; let fast = head; while (fast !== null && fast.next !== null) { slow = slow!.next; fast = fast.next.next; if (slow === fast) return true; } return false; }");
+  await page.getByRole("button", { name: "Run tests" }).click();
+  await expect(page.getByText("Passed").first()).toBeVisible();
+
+  await page.goto("/problems/lowest-common-ancestor-bst");
+  await replaceEditor(page, "function lowestCommonAncestor(root: TreeNode | null, p: TreeNode | null, q: TreeNode | null): TreeNode | null { let node = root; while (node !== null) { if (p!.val < node.val && q!.val < node.val) node = node.left; else if (p!.val > node.val && q!.val > node.val) node = node.right; else return node; } return null; }");
+  await page.getByRole("button", { name: "Run tests" }).click();
+  await expect(page.getByText("Passed").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Python" }).click();
+  await replaceEditor(page, "def lowest_common_ancestor(root, p, q): return lowest_common_ancestor(root.left, p, q) if p.val < root.val and q.val < root.val else lowest_common_ancestor(root.right, p, q) if p.val > root.val and q.val > root.val else root");
+  await page.getByRole("button", { name: "Run tests" }).click();
+  await expect(page.getByText("Passed").first()).toBeVisible({ timeout: 30_000 });
+});

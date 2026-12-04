@@ -25,6 +25,12 @@ def dl(a):
     n=None
     for v in reversed(a): n=ListNode(v,n)
     return n
+def dcycle(data):
+    values=data['values']; position=data['position']
+    nodes=[ListNode(v) for v in values]
+    for i in range(len(nodes)-1): nodes[i].next=nodes[i+1]
+    if position is not None and 0 <= position < len(nodes): nodes[-1].next=nodes[position]
+    return nodes[0] if nodes else None
 def el(n):
     o=[]
     while n and len(o)<100000: o.append(n.val); n=n.next
@@ -48,8 +54,16 @@ def et(r):
         else: o.append(None)
     while o and o[-1] is None: o.pop()
     return o
-dec={'raw':lambda x:x,'list':dl,'tree':dt}
-enc={'raw':lambda x:x,'list':el,'tree':et}
+def find_tree_node(root,value):
+    q=deque([root] if root else [])
+    while q:
+        node=q.popleft()
+        if node.val==value: return node
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return None
+dec={'raw':lambda x:x,'list':dl,'tree':dt,'cycleList':dcycle,'treeNode':lambda x:x}
+enc={'raw':lambda x:x,'list':el,'tree':et,'treeNode':lambda node: None if node is None else node.val}
 p=json.loads(runner_problem)
 g={'ListNode':ListNode,'TreeNode':TreeNode}
 exec(runner_code,g)
@@ -63,7 +77,11 @@ for t in p['tests']:
             value=getattr(o,op)(*a)
             got.append(None if value is None else value)
     else:
-        got=enc[p['out']](f(*[dec[k](copy.deepcopy(a)) for k,a in zip(p['in'],t['args'])]))
+        args=[]
+        for i,a in enumerate(t['args']):
+            codec=p['in'][i]
+            args.append(find_tree_node(args[0],a) if codec=='treeNode' else dec[codec](copy.deepcopy(a)))
+        got=enc[p['out']](f(*args))
     want=t['want']
     if p.get('cmp')=='unordered':
         got=sorted(got); want=sorted(want)

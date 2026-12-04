@@ -1,0 +1,16 @@
+{
+  "slug": "flood-fill",
+  "title": "Flood Fill",
+  "week": 1,
+  "difficulty": "Easy",
+  "source": "https://leetcode.com/problems/flood-fill/",
+  "fn": { "ts": "floodFill", "py": "flood_fill" },
+  "kind": "function",
+  "inputs": ["raw", "raw", "raw", "raw"],
+  "output": "raw",
+  "compare": "exact",
+  "complexity": {
+    "brute": { "time": "O((rows × cols)^2)", "space": "O(1)" },
+    "optimal": { "time": "O(rows × cols)", "space": "O(rows × cols)" }
+  }
+}

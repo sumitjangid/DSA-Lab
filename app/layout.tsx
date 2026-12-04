@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <footer className="mt-auto border-t border-border">
             <div className="mx-auto flex w-full max-w-6xl justify-end px-4 py-5 text-sm text-muted">
-              <a className="hover:text-text" href="/credits">Credits and legal</a>
+              <Link className="hover:text-text" href="/credits">Credits and legal</Link>
             </div>
           </footer>
         </ThemeProvider>

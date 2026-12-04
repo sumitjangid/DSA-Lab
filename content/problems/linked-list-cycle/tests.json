@@ -1,0 +1,6 @@
+[
+  { "args": [{ "values": [3, 1, 5, 7], "position": 1 }], "want": true },
+  { "args": [{ "values": [4, 9], "position": null }], "want": false },
+  { "args": [{ "values": [6], "position": 0 }], "want": true },
+  { "args": [{ "values": [], "position": null }], "want": false }
+]

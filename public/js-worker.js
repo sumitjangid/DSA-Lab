@@ -59,8 +59,41 @@ function encodeTree(root) {
   return values;
 }
 
-const decoders = { raw: (value) => value, list: decodeList, tree: decodeTree };
-const encoders = { raw: (value) => value, list: encodeList, tree: encodeTree };
+function decodeCyclicList({ values, position }) {
+  const nodes = values.map((value) => new ListNode(value));
+  nodes.forEach((node, index) => {
+    node.next = nodes[index + 1] || null;
+  });
+  if (position !== null && position >= 0 && position < nodes.length) {
+    nodes[nodes.length - 1].next = nodes[position];
+  }
+  return nodes[0] || null;
+}
+
+function findTreeNode(root, value) {
+  const queue = root ? [root] : [];
+  for (let head = 0; head < queue.length; head++) {
+    const node = queue[head];
+    if (node.val === value) return node;
+    if (node.left) queue.push(node.left);
+    if (node.right) queue.push(node.right);
+  }
+  return null;
+}
+
+const decoders = {
+  raw: (value) => value,
+  list: decodeList,
+  tree: decodeTree,
+  cycleList: decodeCyclicList,
+  treeNode: (value) => value,
+};
+const encoders = {
+  raw: (value) => value,
+  list: encodeList,
+  tree: encodeTree,
+  treeNode: (node) => node === null ? null : node.val,
+};
 
 onmessage = ({ data }) => {
   try {
@@ -88,8 +121,13 @@ onmessage = ({ data }) => {
         });
         got = values;
       } else {
-        const args = test.args.map((arg, index) =>
-          decoders[data.p.in[index]](structuredClone(arg)));
+        const args = [];
+        test.args.forEach((arg, index) => {
+          const codec = data.p.in[index];
+          args.push(codec === "treeNode"
+            ? findTreeNode(args[0], arg)
+            : decoders[codec](structuredClone(arg)));
+        });
         got = encoders[data.p.out](callable(...args));
       }
       const normalizedGot = data.p.cmp === "unordered" && Array.isArray(got)

@@ -1,0 +1,12 @@
+[
+  {
+    "args": [[], [4], [8], [], [], []],
+    "ops": ["MyQueue", "push", "push", "peek", "pop", "empty"],
+    "want": [null, null, null, 4, 4, false]
+  },
+  {
+    "args": [[], [2], [], [3], [], [], []],
+    "ops": ["MyQueue", "push", "pop", "push", "peek", "pop", "empty"],
+    "want": [null, null, 2, null, 3, 3, true]
+  }
+]

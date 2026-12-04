@@ -1,0 +1,1 @@
+[{"args":["garden","danger"],"want":true},{"args":["stone","story"],"want":false},{"args":["",""],"want":true},{"args":["a","bb"],"want":false},{"args":["planet","panel"],"want":false},{"args":["aab","aba"],"want":true},{"args":["Aa","aA"],"want":true}]
