@@ -263,7 +263,7 @@ text	#12141C	#EEF0F8
 muted	#4A5166	#A8B0C6
 accent	#3D45D8	#9AA2FF
 Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (code).
-Home: headline, "Continue" button, progress ring, streak, week cards, problem cards with difficulty pills.
+Home: headline, "Continue" button, progress ring, streak, expandable week groups, and tabs for week groups or all problems. Problem cards retain difficulty pills.
 Practice: explanation tabs (Clarify, Brute force, Optimize, Walkthrough, Edge cases) beside the editor, results and speed chart. Stack on phones.
 Theme toggle in the header; remember the choice; match the editor theme; no flash on load.
 Polish: card lift on hover, progress ring animation, staggered test results, a small celebration on first solve, command palette (Ctrl/Cmd+K), step-by-step visualizer for arrays, trees and graphs, activity heatmap.

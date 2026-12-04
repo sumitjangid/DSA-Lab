@@ -6,6 +6,32 @@ async function replaceEditor(page: import("@playwright/test").Page, code: string
   await page.keyboard.insertText(code);
 }
 
+test("home groups problems by week and provides an all-problems tab", async ({ page }) => {
+  await page.goto("/");
+  const weekTab = page.getByRole("tab", { name: "By week" });
+  const allProblemsTab = page.getByRole("tab", { name: /All problems/ });
+
+  await expect(page.getByRole("heading", { name: "Your practice set" })).toBeVisible();
+  await expect(weekTab).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("details")).not.toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Two Sum" })).toBeHidden();
+
+  await page.locator("summary").filter({ hasText: "Week 1" }).click();
+  await expect(page.getByRole("link", { name: "Two Sum" })).toBeVisible();
+
+  const problemCount = Number((await allProblemsTab.innerText()).match(/\d+/)?.[0]);
+  await allProblemsTab.click();
+  await expect(allProblemsTab).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("details")).toHaveCount(0);
+  await expect(page.locator("[data-problem-card]")).toHaveCount(problemCount);
+  await expect(page.getByRole("link", { name: "Two Sum" })).toBeVisible();
+
+  await allProblemsTab.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(weekTab).toBeFocused();
+  await expect(weekTab).toHaveAttribute("aria-selected", "true");
+});
+
 test("solution can be shown and hidden", async ({ page }) => {
   await page.goto("/problems/two-sum");
   await expect(page).toHaveTitle("O(better)");
