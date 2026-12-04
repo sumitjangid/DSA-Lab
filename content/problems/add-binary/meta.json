@@ -1,0 +1,16 @@
+{
+  "slug": "add-binary",
+  "title": "Add Binary",
+  "week": 2,
+  "difficulty": "Easy",
+  "source": "https://leetcode.com/problems/add-binary/",
+  "fn": { "ts": "addBinary", "py": "add_binary" },
+  "kind": "function",
+  "inputs": ["raw", "raw"],
+  "output": "raw",
+  "compare": "exact",
+  "complexity": {
+    "brute": { "time": "O(n + m)", "space": "O(n + m)" },
+    "optimal": { "time": "O(n + m)", "space": "O(n + m)" }
+  }
+}

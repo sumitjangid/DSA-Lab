@@ -1,0 +1,16 @@
+{
+  "slug": "maximum-depth-of-binary-tree",
+  "title": "Maximum Depth of Binary Tree",
+  "week": 2,
+  "difficulty": "Easy",
+  "source": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+  "fn": { "ts": "maxDepth", "py": "max_depth" },
+  "kind": "function",
+  "inputs": ["tree"],
+  "output": "raw",
+  "compare": "exact",
+  "complexity": {
+    "brute": { "time": "O(n)", "space": "O(h)" },
+    "optimal": { "time": "O(n)", "space": "O(h)" }
+  }
+}

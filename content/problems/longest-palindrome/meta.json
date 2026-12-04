@@ -1,0 +1,16 @@
+{
+  "slug": "longest-palindrome",
+  "title": "Longest Palindrome",
+  "week": 2,
+  "difficulty": "Easy",
+  "source": "https://leetcode.com/problems/longest-palindrome/",
+  "fn": { "ts": "longestPalindrome", "py": "longest_palindrome" },
+  "kind": "function",
+  "inputs": ["raw"],
+  "output": "raw",
+  "compare": "exact",
+  "complexity": {
+    "brute": { "time": "O(n log n)", "space": "O(n)" },
+    "optimal": { "time": "O(n)", "space": "O(k)" }
+  }
+}

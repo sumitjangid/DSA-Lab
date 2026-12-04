@@ -1,0 +1,8 @@
+[
+  { "args": [[14, 21, 35, 14]], "want": true },
+  { "args": [[6, 12, 18, 24]], "want": false },
+  { "args": [[]], "want": false },
+  { "args": [[5, 5]], "want": true },
+  { "args": [[-2, 0, -2]], "want": true },
+  { "args": [[9]], "want": false }
+]

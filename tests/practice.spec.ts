@@ -90,3 +90,15 @@ test("tree-node and cyclic-list adapters run in the browser worker", async ({ pa
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.getByText("Passed").first()).toBeVisible({ timeout: 30_000 });
 });
+
+test("First Bad Version receives the test-specific API stub", async ({ page }) => {
+  await page.goto("/problems/first-bad-version");
+  await replaceEditor(page, "function firstBadVersion(n: number): number { let left = 1; let right = n; while (left < right) { const mid = left + Math.floor((right - left) / 2); if (isBadVersion(mid)) right = mid; else left = mid + 1; } return left; }");
+  await page.getByRole("button", { name: "Run tests" }).click();
+  await expect(page.getByText("Passed").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Python" }).click();
+  await replaceEditor(page, "def first_bad_version(n): return next(version for version in range(1, n + 1) if isBadVersion(version))");
+  await page.getByRole("button", { name: "Run tests" }).click();
+  await expect(page.getByText("Passed").first()).toBeVisible({ timeout: 30_000 });
+});

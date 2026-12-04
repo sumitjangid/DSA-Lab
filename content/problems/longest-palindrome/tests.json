@@ -1,0 +1,8 @@
+[
+  { "args": ["aabbccc"], "want": 7 },
+  { "args": ["qrrrrs"], "want": 5 },
+  { "args": ["abccab"], "want": 6 },
+  { "args": [""], "want": 0 },
+  { "args": ["z"], "want": 1 },
+  { "args": ["xyxyzz"], "want": 6 }
+]
