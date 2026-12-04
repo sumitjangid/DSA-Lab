@@ -34,7 +34,7 @@ export default function CreditsPage() {
         <section>
           <h2 className="mb-2 text-xl text-text">Trademarks</h2>
           <p>
-            LeetCode is a trademark of its owner. 75 Reps is an independent, non-commercial study
+            LeetCode is a trademark of its owner. O(better) is an independent, non-commercial study
             project, not affiliated with or endorsed by LeetCode, Tech Interview Handbook or Vercel.
           </p>
         </section>

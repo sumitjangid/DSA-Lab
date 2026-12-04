@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "75 Reps",
+  title: "O(better)",
   description: "A free, browser-only practice companion for the Grind 75 list.",
 };
 
@@ -33,6 +33,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider>
           <Header />
           {children}
+          <footer className="mt-auto border-t border-border">
+            <div className="mx-auto flex w-full max-w-6xl justify-end px-4 py-5 text-sm text-muted">
+              <a className="hover:text-text" href="/credits">Credits and legal</a>
+            </div>
+          </footer>
         </ThemeProvider>
       </body>
     </html>

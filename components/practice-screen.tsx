@@ -21,19 +21,26 @@ type Meta = {
   complexity: Record<string, { time: string; space: string }>;
 };
 
+type TestCase = { args: unknown[]; want: unknown; ops?: string[] };
+type TestResult = { pass: boolean; got: unknown };
+
 export function PracticeScreen({ meta, tests, explanation, tsSolution, pySolution }: {
   meta: Meta;
-  tests: unknown[];
+  tests: TestCase[];
   explanation: string;
   tsSolution: string;
   pySolution: string;
 }) {
   const { resolvedTheme } = useTheme();
   const [language, setLanguage] = useState<"ts" | "js" | "py">("ts");
-  const [code, setCode] = useState(tsSolution.replace(/^export\s+/, ""));
+  const [code, setCode] = useState("");
+  const [drafts, setDrafts] = useState<Record<"ts" | "js" | "py", string>>({ ts: "", js: "", py: "" });
   const [showSolution, setShowSolution] = useState(false);
   const [tab, setTab] = useState("Clarify");
-  const [result, setResult] = useState<{ pass: boolean; got: unknown }[] | null>(null);
+  const [result, setResult] = useState<TestResult[] | null>(null);
+  const [customTests, setCustomTests] = useState<TestCase[]>([]);
+  const [customTestInput, setCustomTestInput] = useState("");
+  const [customTestError, setCustomTestError] = useState("");
   const [error, setError] = useState("");
   const [running, setRunning] = useState(false);
 
@@ -45,9 +52,37 @@ export function PracticeScreen({ meta, tests, explanation, tsSolution, pySolutio
 
   function switchLanguage(next: "ts" | "js" | "py") {
     setLanguage(next);
-    setCode(next === "py" ? pySolution : next === "js"
-      ? tsSolution.replace(/^export\s+(?:function|class)\s+/, "")
-      : tsSolution.replace(/^export\s+/, ""));
+    setCode(drafts[next]);
+  }
+
+  function addCustomTest() {
+    try {
+      const parsed: unknown = JSON.parse(customTestInput);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("Enter a JSON object with args and want.");
+      }
+
+      const testCase = parsed as Record<string, unknown>;
+      const args = testCase.args;
+      const ops = testCase.ops;
+      if (!Array.isArray(args) || !Object.hasOwn(testCase, "want")) {
+        throw new Error("A test case must include an args array and a want value.");
+      }
+      if (ops !== undefined && (!Array.isArray(ops) || !ops.every((op) => typeof op === "string"))) {
+        throw new Error("If provided, ops must be an array of method names.");
+      }
+
+      setCustomTests((current) => [...current, {
+        args,
+        want: testCase.want,
+        ...(ops === undefined ? {} : { ops }),
+      }]);
+      setCustomTestInput("");
+      setCustomTestError("");
+      setResult(null);
+    } catch (issue) {
+      setCustomTestError(issue instanceof Error ? issue.message : String(issue));
+    }
   }
 
   async function runCode() {
@@ -59,7 +94,7 @@ export function PracticeScreen({ meta, tests, explanation, tsSolution, pySolutio
     const workerResult = await runWorker(worker, {
       code,
       lang: language === "py" ? "py" : language,
-      p: { ...meta, in: meta.inputs, out: meta.output, cmp: meta.compare, tests },
+      p: { ...meta, in: meta.inputs, out: meta.output, cmp: meta.compare, tests: [...tests, ...customTests] },
     }, language === "py" ? 30000 : 5000);
     setRunning(false);
     if ("timeout" in workerResult) setError("Time limit exceeded (5 seconds)");
@@ -133,7 +168,7 @@ export function PracticeScreen({ meta, tests, explanation, tsSolution, pySolutio
           </button>
         </div>
         {showSolution && (
-          <pre className="max-h-64 overflow-auto border-b border-border bg-background p-4 text-xs"><code>{language === "py" ? pySolution : tsSolution}</code></pre>
+          <pre id="reference-solution" className="max-h-64 overflow-auto border-b border-border bg-background p-4 text-xs"><code>{language === "py" ? pySolution : tsSolution}</code></pre>
         )}
         <div className="h-[55vh] min-h-[420px]">
           <Editor
@@ -141,11 +176,34 @@ export function PracticeScreen({ meta, tests, explanation, tsSolution, pySolutio
             language={language === "py" ? "python" : "typescript"}
             value={code}
             theme={resolvedTheme === "dark" ? "vs-dark" : "light"}
-            onChange={(value) => setCode(value || "")}
+            onChange={(value) => {
+              const nextCode = value || "";
+              setCode(nextCode);
+              setDrafts((current) => ({ ...current, [language]: nextCode }));
+            }}
             options={{ minimap: { enabled: false }, fontSize: 14, fontFamily: "JetBrains Mono", scrollBeyondLastLine: false, automaticLayout: true }}
           />
         </div>
         <div className="border-t border-border p-3">
+          <div className="mb-4 border-b border-border pb-4">
+            <label htmlFor="custom-test-case" className="mb-2 block text-sm font-semibold">Add a custom test case</label>
+            <p className="mb-2 text-xs text-muted">
+              Enter JSON with <code>args</code> and <code>want</code>. Class tests may also include <code>ops</code>.
+            </p>
+            <textarea
+              id="custom-test-case"
+              value={customTestInput}
+              onChange={(event) => setCustomTestInput(event.target.value)}
+              placeholder={'{"args": [[2, 5], 7], "want": [0, 1]}'}
+              rows={3}
+              className="w-full resize-y rounded border border-border bg-background p-2 font-mono text-xs"
+            />
+            <button onClick={addCustomTest} className="mt-2 rounded border border-border px-3 py-1.5 text-sm hover:border-accent">
+              Add test case
+            </button>
+            {customTestError && <p role="alert" className="mt-2 text-sm text-red-500">{customTestError}</p>}
+            {customTests.length > 0 && <p className="mt-2 text-xs text-muted">{customTests.length} custom test case{customTests.length === 1 ? "" : "s"} added.</p>}
+          </div>
           <button onClick={runCode} disabled={running}
             className="rounded-lg bg-accent px-5 py-2.5 font-semibold text-white disabled:opacity-60">
             {running ? "Running…" : "Run tests"}
@@ -153,12 +211,17 @@ export function PracticeScreen({ meta, tests, explanation, tsSolution, pySolutio
           {error && <p className="mt-3 rounded bg-red-500/10 p-3 text-sm text-red-500">{error}</p>}
           {result && (
             <div className="mt-3 grid gap-2">
-              {result.map((item, index) => (
-                <div key={index} className={`rounded border p-3 text-sm ${item.pass ? "border-green-500/40" : "border-red-500/40"}`}>
-                  <strong>{item.pass ? "Passed" : "Failed"}</strong> · Test {index + 1}
-                  {!item.pass && <pre className="mt-2 whitespace-pre-wrap text-muted">Got: {JSON.stringify(item.got)}</pre>}
-                </div>
-              ))}
+              {result.map((item, index) => {
+                const testCase = index < tests.length ? tests[index] : customTests[index - tests.length];
+                const isCustom = index >= tests.length;
+                return (
+                  <div key={index} className={`rounded border p-3 text-sm ${item.pass ? "border-green-500/40" : "border-red-500/40"}`}>
+                    <strong>{item.pass ? "Passed" : "Failed"}</strong> · {isCustom ? `Custom test ${index - tests.length + 1}` : `Test ${index + 1}`}
+                    <pre className="mt-2 whitespace-pre-wrap text-xs text-muted">Input: {JSON.stringify(testCase.args)}{testCase.ops ? `\nOperations: ${JSON.stringify(testCase.ops)}` : ""}{"\n"}Expected: {JSON.stringify(testCase.want)}</pre>
+                    {!item.pass && <pre className="mt-2 whitespace-pre-wrap text-xs text-muted">Got: {JSON.stringify(item.got)}</pre>}
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>

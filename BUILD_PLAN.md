@@ -1,4 +1,4 @@
-75 Reps: build plan
+O(better): build plan
 
 An unofficial practice app for the Grind 75 list, in TypeScript, JavaScript and Python, with interview-style explanations and Big O refactoring.
 
@@ -11,7 +11,7 @@ Progress	Saved in the visitor's browser
 First release	5 complete problems: Two Sum, Valid Parentheses, Reverse Linked List, Invert Binary Tree, LRU Cache
 AI features	Phase 4 only
 Theme	Light and dark, dark by default
-Name	"75 Reps" (placeholder; check availability)
+Name	"O(better)" (check availability)
 Money	Free and non-commercial
 2. Legal and credit rules (mandatory)
 Credit the list: "Grind 75 list curated by Yangshun Tay, Tech Interview Handbook", linking to https://www.techinterviewhandbook.org/grind75/ and https://github.com/yangshun/tech-interview-handbook.
@@ -27,7 +27,7 @@ Credits page text
 Question list: The Grind 75 list and its study order come from Yangshun Tay's Grind 75, part of the Tech Interview Handbook.
 Problems: Summaries, explanations, solutions and test cases are written for this project. Original problem statements are not copied; each problem links to LeetCode.
 Open-source software: Next.js (MIT), Monaco Editor (MIT), Pyodide (MPL 2.0), TypeScript (Apache 2.0). Add the rest from the notices file.
-Trademarks: LeetCode is a trademark of its owner. 75 Reps is an independent, non-commercial study project, not affiliated with or endorsed by LeetCode, Tech Interview Handbook or Vercel.
+Trademarks: LeetCode is a trademark of its owner. O(better) is an independent, non-commercial study project, not affiliated with or endorsed by LeetCode, Tech Interview Handbook or Vercel.
 Your data: Code and progress stay in your browser. The hosting provider may keep standard server logs.
 3. Stack and setup
 Next.js (latest stable, App Router, TypeScript) from create-next-app

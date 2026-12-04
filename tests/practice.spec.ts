@@ -8,7 +8,12 @@ async function replaceEditor(page: import("@playwright/test").Page, code: string
 
 test("solution can be shown and hidden", async ({ page }) => {
   await page.goto("/problems/two-sum");
+  await expect(page).toHaveTitle("O(better)");
+  await expect(page.getByRole("link", { name: "O(better)" })).toBeVisible();
+  await expect(page.locator('link[rel="icon"]').last()).toHaveAttribute("href", /icon\.svg/);
+  await expect(page.getByRole("contentinfo")).not.toContainText("Grind 75 list curated");
   await expect(page.getByRole("heading", { name: "Two Sum" })).toBeVisible();
+  await expect(page.locator("#reference-solution")).toHaveCount(0);
   await page.getByRole("button", { name: "Show solution" }).click();
   await expect(page.getByText("const seen = new Map")).toBeVisible();
   await page.getByRole("button", { name: "Hide solution" }).click();
@@ -17,8 +22,11 @@ test("solution can be shown and hidden", async ({ page }) => {
 
 test("TypeScript pass, fail, syntax and timeout", async ({ page }) => {
   await page.goto("/problems/two-sum");
+  await replaceEditor(page, "function twoSum(nums: number[], target: number): number[] { const i = nums.findIndex((value, index) => nums.slice(index + 1).includes(target - value)); return i < 0 ? [] : [i, nums.indexOf(target - nums[i], i + 1)]; }");
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.getByText("Passed").first()).toBeVisible();
+  const firstResult = page.locator("pre").filter({ hasText: "Input: [[2,7,11,15],9]" });
+  await expect(firstResult).toContainText("Expected: [0,1]");
 
   await replaceEditor(page, "function twoSum(nums: number[], target: number): number[] { return [999, 999]; }");
   await page.getByRole("button", { name: "Run tests" }).click();
@@ -36,6 +44,7 @@ test("TypeScript pass, fail, syntax and timeout", async ({ page }) => {
 test("Python pass, fail, syntax and timeout", async ({ page }) => {
   await page.goto("/problems/two-sum");
   await page.getByRole("button", { name: "Python" }).click();
+  await replaceEditor(page, "def two_sum(nums, target): return next(([i, j] for i, value in enumerate(nums) for j in range(i + 1, len(nums)) if value + nums[j] == target), [])");
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.getByText("Passed").first()).toBeVisible({ timeout: 30_000 });
 
@@ -43,11 +52,24 @@ test("Python pass, fail, syntax and timeout", async ({ page }) => {
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.getByText("Failed").first()).toBeVisible({ timeout: 30_000 });
 
-  await replaceEditor(page, "def broken(:\n    pass");
+  await replaceEditor(page, "def broken(: pass");
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.getByText(/SyntaxError|error/i).first()).toBeVisible({ timeout: 30_000 });
 
-  await replaceEditor(page, "def two_sum(nums, target):\n    while True:\n        pass");
+  await replaceEditor(page, 'def two_sum(nums, target): exec("while True: pass")');
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.getByText("Time limit exceeded")).toBeVisible({ timeout: 35_000 });
+});
+
+test("custom test cases are validated and included in results", async ({ page }) => {
+  await page.goto("/problems/two-sum");
+  await replaceEditor(page, "function twoSum(nums: number[], target: number): number[] { const i = nums.findIndex((value, index) => nums.slice(index + 1).includes(target - value)); return i < 0 ? [] : [i, nums.indexOf(target - nums[i], i + 1)]; }");
+  await page.getByLabel("Add a custom test case").fill("{");
+  await page.getByRole("button", { name: "Add test case" }).click();
+  await expect(page.locator('p[role="alert"]')).toContainText("JSON");
+  await page.getByLabel("Add a custom test case").fill('{"args":[[1,4],5],"want":[0,1]}');
+  await page.getByRole("button", { name: "Add test case" }).click();
+  await page.getByRole("button", { name: "Run tests" }).click();
+  await expect(page.getByText("Custom test 1")).toBeVisible();
+  await expect(page.getByText(/Input: \[\[1,4\],5\]/)).toBeVisible();
 });
