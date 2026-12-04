@@ -158,7 +158,7 @@ export function PracticeScreen({ meta, tests, explanation, tsSolution, pySolutio
             ))}
           </div>
           <button onClick={() => setShowSolution((value) => !value)}
-            className="flex items-center gap-2 rounded border border-border px-3 py-1.5 text-sm" aria-expanded={showSolution}>
+            className="flex items-center gap-2 rounded border border-border px-3 py-1.5 text-sm" aria-expanded={showSolution} aria-controls="reference-solution">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               {showSolution
                 ? <><path d="M3 3l18 18" /><path d="M10.5 10.5a2 2 0 002.9 2.9" /><path d="M9.9 4.6A10.7 10.7 0 0112 4c5.5 0 9 8 9 8a16 16 0 01-2.1 3.1M6.6 6.6C4.2 8.4 3 12 3 12s3.5 8 9 8c1.1 0 2.1-.3 3-.7" /></>
@@ -168,7 +168,12 @@ export function PracticeScreen({ meta, tests, explanation, tsSolution, pySolutio
           </button>
         </div>
         {showSolution && (
-          <pre id="reference-solution" className="max-h-64 overflow-auto border-b border-border bg-background p-4 text-xs"><code>{language === "py" ? pySolution : tsSolution}</code></pre>
+          <div id="reference-solution" className="border-b border-border bg-background">
+            <p className="px-4 pt-3 text-xs font-semibold text-muted">
+              {language === "py" ? "Python reference solution" : "TypeScript reference solution"}
+            </p>
+            <pre className="max-h-64 overflow-auto p-4 pt-2 text-xs"><code>{language === "py" ? pySolution : tsSolution}</code></pre>
+          </div>
         )}
         <div className="h-[55vh] min-h-[420px]">
           <Editor

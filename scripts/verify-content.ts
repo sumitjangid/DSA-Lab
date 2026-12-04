@@ -9,8 +9,8 @@ type Meta = {
   slug: string;
   fn: { ts: string; py: string };
   kind: "function" | "class";
-  inputs: string[];
-  output: "raw" | "list" | "tree";
+  inputs: Array<"raw" | "list" | "tree" | "cycleList" | "treeNode">;
+  output: "raw" | "list" | "tree" | "treeNode";
   compare: "exact" | "unordered";
 };
 
@@ -58,8 +58,40 @@ function encodeTree(root: TreeNode | null): unknown[] {
   return values;
 }
 
-const dec: Record<string, (v: unknown) => unknown> = { raw: (v) => v, list: (v) => decodeList(v as number[]), tree: (v) => decodeTree(v as unknown[]) };
-const enc: Record<string, (v: unknown) => unknown> = { raw: (v) => v, list: (v) => encodeList(v as ListNode | null), tree: (v) => encodeTree(v as TreeNode | null) };
+function decodeCyclicList(value: unknown): ListNode | null {
+  const { values, position } = value as { values: number[]; position: number | null };
+  const nodes = values.map((entry) => new ListNode(entry));
+  nodes.forEach((node, index) => { node.next = nodes[index + 1] || null; });
+  if (position !== null && position >= 0 && position < nodes.length) {
+    nodes[nodes.length - 1].next = nodes[position];
+  }
+  return nodes[0] || null;
+}
+
+function findTreeNode(root: TreeNode | null, value: unknown): TreeNode | null {
+  const queue = root ? [root] : [];
+  for (let head = 0; head < queue.length; head++) {
+    const node = queue[head];
+    if (node.val === value) return node;
+    if (node.left) queue.push(node.left);
+    if (node.right) queue.push(node.right);
+  }
+  return null;
+}
+
+const dec: Record<Meta["inputs"][number], (v: unknown) => unknown> = {
+  raw: (v) => v,
+  list: (v) => decodeList(v as number[]),
+  tree: (v) => decodeTree(v as unknown[]),
+  cycleList: decodeCyclicList,
+  treeNode: (v) => v,
+};
+const enc: Record<Meta["output"], (v: unknown) => unknown> = {
+  raw: (v) => v,
+  list: (v) => encodeList(v as ListNode | null),
+  tree: (v) => encodeTree(v as TreeNode | null),
+  treeNode: (v) => (v as TreeNode | null)?.val ?? null,
+};
 
 const base = path.join(process.cwd(), "content", "problems");
 let failed = false;
@@ -85,7 +117,13 @@ for (const slug of fs.readdirSync(base, { withFileTypes: true }).filter((entry) 
       });
       got = values;
     } else {
-      const args = test.args.map((arg, i) => dec[meta.inputs[i] as keyof typeof dec](JSON.parse(JSON.stringify(arg))));
+      const args: unknown[] = [];
+      test.args.forEach((arg, i) => {
+        const codec = meta.inputs[i];
+        args.push(codec === "treeNode"
+          ? findTreeNode(args[0] as TreeNode | null, arg)
+          : dec[codec](JSON.parse(JSON.stringify(arg))));
+      });
       got = enc[meta.output](callable(...args));
     }
     const normalizedGot = meta.compare === "unordered" && Array.isArray(got) ? [...got].sort() : got;
@@ -107,6 +145,12 @@ def dl(a):
     n=None
     for v in reversed(a): n=ListNode(v,n)
     return n
+def dcycle(data):
+    values=data['values']; position=data['position']
+    nodes=[ListNode(v) for v in values]
+    for i in range(len(nodes)-1): nodes[i].next=nodes[i+1]
+    if position is not None and 0 <= position < len(nodes): nodes[-1].next=nodes[position]
+    return nodes[0] if nodes else None
 def el(n):
     o=[]
     while n: o.append(n.val); n=n.next
@@ -130,8 +174,16 @@ def et(r):
         else: o.append(None)
     while o and o[-1] is None: o.pop()
     return o
-dec={'raw':lambda x:x,'list':dl,'tree':dt}
-enc={'raw':lambda x:x,'list':el,'tree':et}
+def find_tree_node(root,value):
+    q=deque([root] if root else [])
+    while q:
+        node=q.popleft()
+        if node.val==value: return node
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return None
+dec={'raw':lambda x:x,'list':dl,'tree':dt,'cycleList':dcycle,'treeNode':lambda x:x}
+enc={'raw':lambda x:x,'list':el,'tree':et,'treeNode':lambda node: None if node is None else node.val}
 meta=json.loads(sys.argv[1]); tests=json.loads(sys.argv[2])
 source=open(sys.argv[3]).read()
 g={'ListNode':ListNode,'TreeNode':TreeNode}
@@ -143,7 +195,11 @@ for t in tests:
         for op,a in zip(t['ops'][1:],t['args'][1:]):
             value=getattr(o,op)(*a); got.append(None if value is None else value)
     else:
-        got=enc[meta['output']](f(*[dec[k](copy.deepcopy(a)) for k,a in zip(meta['inputs'],t['args'])]))
+        args=[]
+        for i,a in enumerate(t['args']):
+            codec=meta['inputs'][i]
+            args.append(find_tree_node(args[0],a) if codec=='treeNode' else dec[codec](copy.deepcopy(a)))
+        got=enc[meta['output']](f(*args))
     want=t['want']
     if meta['compare']=='unordered':
         got=sorted(got); want=sorted(want)

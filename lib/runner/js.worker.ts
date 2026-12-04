@@ -3,8 +3,8 @@ import * as ts from "typescript";
 type WorkerProblem = {
   fn: { ts: string; py: string };
   kind: "function" | "class";
-  in: Array<"raw" | "list" | "tree">;
-  out: "raw" | "list" | "tree";
+  in: Array<"raw" | "list" | "tree" | "cycleList" | "treeNode">;
+  out: "raw" | "list" | "tree" | "treeNode";
   cmp: "exact" | "unordered" | "nested";
   tests: Array<{ args: unknown[]; want: unknown; ops?: string[] }>;
 };
@@ -65,10 +65,45 @@ function encodeTree(root: TreeNode | null): unknown[] {
   return values;
 }
 
-const decoders: Record<"raw" | "list" | "tree", (value: unknown) => unknown> =
-  { raw: (x) => x, list: (x) => decodeList(x as number[]), tree: (x) => decodeTree(x as unknown[]) };
-const encoders: Record<"raw" | "list" | "tree", (value: unknown) => unknown> =
-  { raw: (x) => x, list: (x) => encodeList(x as ListNode | null), tree: (x) => encodeTree(x as TreeNode | null) };
+function decodeCyclicList(value: unknown): ListNode | null {
+  const { values, position } = value as { values: number[]; position: number | null };
+  const nodes = values.map((entry) => new ListNode(entry));
+  nodes.forEach((node, index) => {
+    node.next = nodes[index + 1] || null;
+  });
+  if (position !== null && position >= 0 && position < nodes.length) {
+    nodes[nodes.length - 1].next = nodes[position];
+  }
+  return nodes[0] || null;
+}
+
+function findTreeNode(root: TreeNode | null, value: unknown): TreeNode | null {
+  const queue = root ? [root] : [];
+  for (let head = 0; head < queue.length; head++) {
+    const node = queue[head];
+    if (node.val === value) return node;
+    if (node.left) queue.push(node.left);
+    if (node.right) queue.push(node.right);
+  }
+  return null;
+}
+
+type InputCodec = WorkerProblem["in"][number];
+type OutputCodec = WorkerProblem["out"];
+
+const decoders: Record<InputCodec, (value: unknown) => unknown> = {
+  raw: (x) => x,
+  list: (x) => decodeList(x as number[]),
+  tree: (x) => decodeTree(x as unknown[]),
+  cycleList: decodeCyclicList,
+  treeNode: (x) => x,
+};
+const encoders: Record<OutputCodec, (value: unknown) => unknown> = {
+  raw: (x) => x,
+  list: (x) => encodeList(x as ListNode | null),
+  tree: (x) => encodeTree(x as TreeNode | null),
+  treeNode: (x) => (x as TreeNode | null)?.val ?? null,
+};
 
 self.onmessage = ({ data }: MessageEvent<{ code: string; lang: "ts" | "js"; p: WorkerProblem }>) => {
   try {
@@ -99,7 +134,13 @@ self.onmessage = ({ data }: MessageEvent<{ code: string; lang: "ts" | "js"; p: W
         });
         got = values;
       } else {
-        const args = test.args.map((arg, index) => decoders[data.p.in[index]](structuredClone(arg)));
+        const args: unknown[] = [];
+        test.args.forEach((arg, index) => {
+          const codec = data.p.in[index];
+          args.push(codec === "treeNode"
+            ? findTreeNode(args[0] as TreeNode | null, arg)
+            : decoders[codec](structuredClone(arg)));
+        });
         got = encoders[data.p.out](callable(...args));
       }
       const normalizedGot = data.p.cmp === "unordered" && Array.isArray(got) ? [...got].sort() : got;

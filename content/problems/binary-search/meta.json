@@ -1,0 +1,1 @@
+{"slug":"binary-search","title":"Binary Search","week":1,"difficulty":"Easy","source":"https://leetcode.com/problems/binary-search/","fn":{"ts":"search","py":"search"},"kind":"function","inputs":["raw","raw"],"output":"raw","compare":"exact","complexity":{"brute":{"time":"O(n)","space":"O(1)"},"optimal":{"time":"O(log n)","space":"O(1)"}}}

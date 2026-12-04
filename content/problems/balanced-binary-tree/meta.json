@@ -1,0 +1,16 @@
+{
+  "slug": "balanced-binary-tree",
+  "title": "Balanced Binary Tree",
+  "week": 1,
+  "difficulty": "Easy",
+  "source": "https://leetcode.com/problems/balanced-binary-tree/",
+  "fn": { "ts": "isBalanced", "py": "is_balanced" },
+  "kind": "function",
+  "inputs": ["tree"],
+  "output": "raw",
+  "compare": "exact",
+  "complexity": {
+    "brute": { "time": "O(n^2)", "space": "O(h)" },
+    "optimal": { "time": "O(n)", "space": "O(h)" }
+  }
+}

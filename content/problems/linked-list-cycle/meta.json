@@ -1,0 +1,16 @@
+{
+  "slug": "linked-list-cycle",
+  "title": "Linked List Cycle",
+  "week": 1,
+  "difficulty": "Easy",
+  "source": "https://leetcode.com/problems/linked-list-cycle/",
+  "fn": { "ts": "hasCycle", "py": "has_cycle" },
+  "kind": "function",
+  "inputs": ["cycleList"],
+  "output": "raw",
+  "compare": "exact",
+  "complexity": {
+    "brute": { "time": "O(n)", "space": "O(n)" },
+    "optimal": { "time": "O(n)", "space": "O(1)" }
+  }
+}
