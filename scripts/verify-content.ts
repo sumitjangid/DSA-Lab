@@ -99,14 +99,21 @@ for (const slug of fs.readdirSync(base, { withFileTypes: true }).filter((entry) 
   const dir = path.join(base, slug);
   const meta = JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")) as Meta;
   problemMetaSchema.parse(JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")));
-  const tests = JSON.parse(fs.readFileSync(path.join(dir, "tests.json"), "utf8")) as Array<{ args: unknown[]; want: unknown; ops?: string[] }>;
+  const tests = JSON.parse(fs.readFileSync(path.join(dir, "tests.json"), "utf8")) as Array<{ args: unknown[]; want: unknown; ops?: string[]; badVersion?: number }>;
 
   const tsSource = fs.readFileSync(path.join(dir, "solution.ts"), "utf8").replace(/^export\s+/, "");
   const transpiled = ts.transpileModule(tsSource, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
-  const context = vm.createContext({ ListNode, TreeNode, console });
+  const sandbox: {
+    ListNode: typeof ListNode;
+    TreeNode: typeof TreeNode;
+    console: Console;
+    isBadVersion: (version: number) => boolean;
+  } = { ListNode, TreeNode, console, isBadVersion: () => false };
+  const context = vm.createContext(sandbox);
   vm.runInContext(transpiled + `\n;globalThis.__answer = ${meta.kind === "class" ? meta.fn.ts : meta.fn.ts};`, context);
   const callable = context.__answer as (...args: unknown[]) => unknown;
   for (const test of tests) {
+    sandbox.isBadVersion = (version: number) => version >= (test.badVersion ?? Infinity);
     let got: unknown;
     if (meta.kind === "class") {
       const object = new (callable as unknown as new (...args: unknown[]) => Record<string, (...args: unknown[]) => unknown>)(...(test.args[0] as unknown[]));
@@ -190,6 +197,7 @@ g={'ListNode':ListNode,'TreeNode':TreeNode}
 exec(source,g)
 f=g[meta['fn']['py']]
 for t in tests:
+    g['isBadVersion']=lambda version, bad=t.get('badVersion', float('inf')): version >= bad
     if meta['kind']=='class':
         o=f(*t['args'][0]); got=[None]
         for op,a in zip(t['ops'][1:],t['args'][1:]):

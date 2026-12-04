@@ -1,0 +1,16 @@
+{
+  "slug": "first-bad-version",
+  "title": "First Bad Version",
+  "week": 2,
+  "difficulty": "Easy",
+  "source": "https://leetcode.com/problems/first-bad-version/",
+  "fn": { "ts": "firstBadVersion", "py": "first_bad_version" },
+  "kind": "function",
+  "inputs": ["raw"],
+  "output": "raw",
+  "compare": "exact",
+  "complexity": {
+    "brute": { "time": "O(n)", "space": "O(1)" },
+    "optimal": { "time": "O(log n)", "space": "O(1)" }
+  }
+}

@@ -1,0 +1,6 @@
+[
+  { "args": [12], "badVersion": 8, "want": 8 },
+  { "args": [1], "badVersion": 1, "want": 1 },
+  { "args": [40], "badVersion": 40, "want": 40 },
+  { "args": [23], "badVersion": 3, "want": 3 }
+]

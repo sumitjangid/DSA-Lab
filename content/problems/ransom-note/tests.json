@@ -1,0 +1,8 @@
+[
+  { "args": ["plum", "palm"], "want": false },
+  { "args": ["civic", "ivccii"], "want": true },
+  { "args": ["", "paper"], "want": true },
+  { "args": ["teller", "rellet"], "want": true },
+  { "args": ["moss", "some"], "want": false },
+  { "args": ["qqq", "qq"], "want": false }
+]

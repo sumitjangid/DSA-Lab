@@ -6,7 +6,7 @@ type WorkerProblem = {
   in: Array<"raw" | "list" | "tree" | "cycleList" | "treeNode">;
   out: "raw" | "list" | "tree" | "treeNode";
   cmp: "exact" | "unordered" | "nested";
-  tests: Array<{ args: unknown[]; want: unknown; ops?: string[] }>;
+  tests: Array<{ args: unknown[]; want: unknown; ops?: string[]; badVersion?: number }>;
 };
 
 class ListNode {
@@ -121,9 +121,10 @@ self.onmessage = ({ data }: MessageEvent<{ code: string; lang: "ts" | "js"; p: W
       code = ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
     }
 
-    const factory = new Function("ListNode", "TreeNode", `${code}\n; return ${data.p.kind === "class" ? data.p.fn.ts : data.p.fn.ts};`);
-    const callable = factory(ListNode, TreeNode);
     const results = data.p.tests.map((test) => {
+      const isBadVersion = (version: number) => version >= (test.badVersion ?? Infinity);
+      const factory = new Function("ListNode", "TreeNode", "isBadVersion", `${code}\n; return ${data.p.fn.ts};`);
+      const callable = factory(ListNode, TreeNode, isBadVersion);
       let got: unknown;
       if (data.p.kind === "class") {
         const object = new callable(...(test.args[0] as unknown[]));

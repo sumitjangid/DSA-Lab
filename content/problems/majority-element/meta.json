@@ -1,0 +1,16 @@
+{
+  "slug": "majority-element",
+  "title": "Majority Element",
+  "week": 2,
+  "difficulty": "Easy",
+  "source": "https://leetcode.com/problems/majority-element/",
+  "fn": { "ts": "majorityElement", "py": "majority_element" },
+  "kind": "function",
+  "inputs": ["raw"],
+  "output": "raw",
+  "compare": "exact",
+  "complexity": {
+    "brute": { "time": "O(n^2)", "space": "O(1)" },
+    "optimal": { "time": "O(n)", "space": "O(1)" }
+  }
+}

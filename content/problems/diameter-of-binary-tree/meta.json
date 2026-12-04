@@ -1,0 +1,16 @@
+{
+  "slug": "diameter-of-binary-tree",
+  "title": "Diameter of Binary Tree",
+  "week": 2,
+  "difficulty": "Easy",
+  "source": "https://leetcode.com/problems/diameter-of-binary-tree/",
+  "fn": { "ts": "diameterOfBinaryTree", "py": "diameter_of_binary_tree" },
+  "kind": "function",
+  "inputs": ["tree"],
+  "output": "raw",
+  "compare": "exact",
+  "complexity": {
+    "brute": { "time": "O(n^2)", "space": "O(h)" },
+    "optimal": { "time": "O(n)", "space": "O(h)" }
+  }
+}

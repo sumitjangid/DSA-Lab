@@ -1,0 +1,16 @@
+{
+  "slug": "climbing-stairs",
+  "title": "Climbing Stairs",
+  "week": 2,
+  "difficulty": "Easy",
+  "source": "https://leetcode.com/problems/climbing-stairs/",
+  "fn": { "ts": "climbStairs", "py": "climb_stairs" },
+  "kind": "function",
+  "inputs": ["raw"],
+  "output": "raw",
+  "compare": "exact",
+  "complexity": {
+    "brute": { "time": "O(2^n)", "space": "O(n)" },
+    "optimal": { "time": "O(n)", "space": "O(1)" }
+  }
+}

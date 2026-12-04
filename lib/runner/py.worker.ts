@@ -6,7 +6,7 @@ type WorkerProblem = {
   in: string[];
   out: string;
   cmp: "exact" | "unordered";
-  tests: Array<{ args: unknown[]; want: unknown; ops?: string[] }>;
+  tests: Array<{ args: unknown[]; want: unknown; ops?: string[]; badVersion?: number }>;
 };
 
 self.onmessage = async ({ data }: MessageEvent<{ code: string; p: WorkerProblem }>) => {
@@ -70,6 +70,7 @@ exec(runner_code,g)
 f=g[p['fn']['py']]
 out=[]
 for t in p['tests']:
+    g['isBadVersion']=lambda version, bad=t.get('badVersion', float('inf')): version >= bad
     if p.get('kind')=='class':
         o=f(*t['args'][0])
         got=[None]

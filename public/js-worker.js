@@ -104,13 +104,14 @@ onmessage = ({ data }) => {
       }).outputText;
     }
 
-    const callable = new Function(
-      "ListNode",
-      "TreeNode",
-      `${code}\nreturn ${data.p.fn.ts};`,
-    )(ListNode, TreeNode);
-
     const results = data.p.tests.map((test) => {
+      const isBadVersion = (version) => version >= (test.badVersion ?? Infinity);
+      const callable = new Function(
+        "ListNode",
+        "TreeNode",
+        "isBadVersion",
+        `${code}\nreturn ${data.p.fn.ts};`,
+      )(ListNode, TreeNode, isBadVersion);
       let got;
       if (data.p.kind === "class") {
         const object = new callable(...test.args[0]);
