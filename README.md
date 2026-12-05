@@ -18,11 +18,11 @@ The project is independently maintained and is not affiliated with LeetCode, the
 - `npm run verify:content` passes for all 75 problems in both languages.
 - `npm run lint` and `npm run build` pass.
 - The Playwright browser suite passes 7 tests covering the homepage, practice page, runners, custom tests, and adapters.
+- Deployment to Vercel and verification of the production Python runtime.
 
 ## Remaining
 
 - Phase 3 practice tools: mock interview timer, progressive hints, spaced review, speed charts, visualizers, activity heatmap, command palette, and progress import/export.
-- Deployment to Vercel and verification of the production Python runtime on desktop and mobile.
 - Phase 4, if approved: an optional AI interviewer with server-side keys, rate limiting, spending controls, and privacy disclosures.
 
 ## Development
